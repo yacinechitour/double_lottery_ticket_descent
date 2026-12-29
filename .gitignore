@@ -1,0 +1,7 @@
+.venv/
+/data/
+*.pt
+__pycache__/
+.ipynb_checkpoints/
+# Final figures are added by hand with `git add -f`
+figures/*.png
