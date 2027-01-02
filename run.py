@@ -81,6 +81,7 @@ def fit(model, masks, path, meta, args):
             rows.append({**meta, "n_weights": n_weights, "epoch": epoch,
                          "train_loss": tr_loss, "train_error": tr_err,
                          "test_loss": te_loss, "test_error": te_err})
+            print(f"{path.stem} epoch {epoch}/{args.epochs} train_err={tr_err:.4f} test_err={te_err:.4f}", flush=True)
     tmp = path.with_suffix(".tmp")
     with tmp.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
