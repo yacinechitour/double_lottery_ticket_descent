@@ -7,19 +7,19 @@ class FiveLayerCNN(nn.Module):
         super().__init__()
         self.k = k
 
-        self.conv1 = nn.Conv2d(3, k, kernel_size=3, stride=1, padding=1)
+        self.conv1 = nn.Conv2d(3, k, kernel_size=3, stride=1, padding=1, bias=False)
         self.bn1 = nn.BatchNorm2d(k)
         self.pool1 = nn.MaxPool2d(kernel_size=1)
 
-        self.conv2 = nn.Conv2d(k, 2 * k, kernel_size=3, stride=1, padding=1)
+        self.conv2 = nn.Conv2d(k, 2 * k, kernel_size=3, stride=1, padding=1, bias=False)
         self.bn2 = nn.BatchNorm2d(2 * k)
         self.pool2 = nn.MaxPool2d(kernel_size=2)
 
-        self.conv3 = nn.Conv2d(2 * k, 4 * k, kernel_size=3, stride=1, padding=1)
+        self.conv3 = nn.Conv2d(2 * k, 4 * k, kernel_size=3, stride=1, padding=1, bias=False)
         self.bn3 = nn.BatchNorm2d(4 * k)
         self.pool3 = nn.MaxPool2d(kernel_size=2)
 
-        self.conv4 = nn.Conv2d(4 * k, 8 * k, kernel_size=3, stride=1, padding=1)
+        self.conv4 = nn.Conv2d(4 * k, 8 * k, kernel_size=3, stride=1, padding=1, bias=False)
         self.bn4 = nn.BatchNorm2d(8 * k)
         self.pool4 = nn.MaxPool2d(kernel_size=8)
 
